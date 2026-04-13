@@ -35,6 +35,17 @@ Enable the feature via CLI arguments or environment variables:
 | `--ollama` | `LT_OLLAMA_ENABLED=true` | `false` | Enable the Ollama translation backend |
 | `--ollama-host` | `LT_OLLAMA_HOST` | `http://localhost:11434` | Ollama API URL |
 | `--ollama-model` | `LT_OLLAMA_MODEL` | `translategemma` | Model to use for translation |
+| `--ollama-system-prompt` | `LT_OLLAMA_SYSTEM_PROMPT` | *(see below)* | System prompt to constrain model output |
+
+The default system prompt is:
+
+> You are a translation engine. Output only the translated text without any explanation, notes, or additional content.
+
+You can override it to fine-tune the model behaviour, e.g.:
+
+```bash
+libretranslate --ollama --ollama-system-prompt "Translate the following text. Return only the translation, nothing else."
+```
 
 **Example:**
 

@@ -269,6 +269,13 @@ def get_parser():
         metavar="<model name>",
         help="Ollama model to use for translation (%(default)s)",
     )
+    parser.add_argument(
+        "--ollama-system-prompt",
+        default=DEFARGS['OLLAMA_SYSTEM_PROMPT'],
+        type=str,
+        metavar="<prompt>",
+        help="System prompt sent to the Ollama model to constrain output to translation only (%(default)s)",
+    )
     return parser
 
 def get_args():

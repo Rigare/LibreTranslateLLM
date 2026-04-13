@@ -256,6 +256,11 @@ _default_options_objects = [
         'default_value': 'translategemma',
         'value_type': 'str'
     },
+    {
+        'name': 'OLLAMA_SYSTEM_PROMPT',
+        'default_value': 'You are a translation engine. Output only the translated text without any explanation, notes, or additional content.',
+        'value_type': 'str'
+    },
 ]
 
 

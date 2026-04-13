@@ -832,6 +832,7 @@ def create_app(args):
                             translated_text = translate_ollama(
                                 text, resolved_source, target_lang,
                                 args.ollama_host, args.ollama_model,
+                                args.ollama_system_prompt,
                             )
                         else:
                             translated_text = text
@@ -845,6 +846,7 @@ def create_app(args):
                         translated_text = translate_ollama(
                             q, resolved_source, target_lang,
                             args.ollama_host, args.ollama_model,
+                            args.ollama_system_prompt,
                         )
                     else:
                         translated_text = q

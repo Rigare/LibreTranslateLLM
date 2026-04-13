@@ -52,7 +52,7 @@ def get_lang_name(code):
     return LANG_NAMES.get(code, code)
 
 
-def translate_ollama(text, source_lang, target_lang, host, model):
+def translate_ollama(text, source_lang, target_lang, host, model, system_prompt=""):
     """Translate text using an Ollama model.
 
     Args:
@@ -61,6 +61,7 @@ def translate_ollama(text, source_lang, target_lang, host, model):
         target_lang: Target language code (e.g. "de").
         host: Ollama API host URL (e.g. "http://localhost:11434").
         model: Ollama model name (e.g. "translategemma").
+        system_prompt: System prompt to constrain model output.
 
     Returns:
         The translated text as a string.
@@ -74,11 +75,15 @@ def translate_ollama(text, source_lang, target_lang, host, model):
     prompt = f"<2{target_lang}> {text}"
 
     url = f"{host.rstrip('/')}/api/generate"
-    payload = json.dumps({
+    request_body = {
         "model": model,
         "prompt": prompt,
         "stream": False,
-    }).encode("utf-8")
+    }
+    if system_prompt:
+        request_body["system"] = system_prompt
+
+    payload = json.dumps(request_body).encode("utf-8")
 
     req = urllib_request.Request(
         url,
